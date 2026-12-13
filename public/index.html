@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code Baithak</title>
+<meta name="claude:search" content="Code Baithak homepage: coding courses (web development, DSA, system design, interview prep) and AI practice rooms for Indian coders, with a live AI mock interviewer that opens right on the page and asks follow-up questions, plus upcoming group discussion, project viva, production incident and CTC negotiation rooms. Dark site with neon orange and electric blue accents, terminal-style panels and a round illustrated logo. Also known as a coding interview prep landing page.">
+<meta name="description" content="AI practice rooms for Indian coders. Mock interviews that follow up on your answers, group discussions, project vivas and more.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;800&family=Fraunces:opsz,wght@9..144,600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=erode@600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Lemon Milk";src:local("LEMON MILK Bold"),local("LemonMilk-Bold"),url(fonts/LEMONMILK-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"Lemon Milk";src:local("LEMON MILK"),local("LemonMilk-Regular"),url(fonts/LEMONMILK-Regular.otf) format("opentype");font-weight:400;font-display:swap}
+:root{color-scheme:dark;--bg:#111112;--s1:#19191a;--s2:#212123;--s3:#2b2b2e;--term:#0a0a0b;--o:#F97316;--o1:#FDBA74;--b:#15aefd;--w:#fff;--mute:#a3a3ab;--dim:#6b6b73;--head:"Lemon Milk",Montserrat,sans-serif;--hi:Erode,Fraunces,Georgia,serif;--lab:"Space Grotesk",Inter,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--w);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.08;margin:0;letter-spacing:.01em;text-transform:uppercase}
+em{font-family:var(--hi);font-style:normal;font-weight:600;color:var(--o);text-transform:none;letter-spacing:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.go{background:linear-gradient(135deg,var(--o1),var(--o));color:#1a0b00}
+.go:hover{filter:brightness(1.08)}
+.alt{background:var(--s3);color:var(--w)}
+.alt:hover{background:#36363a}
+.lab{font:500 13px var(--lab);color:var(--b);letter-spacing:.02em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:50;background:rgba(25,25,26,.72);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px var(--head);text-transform:uppercase;letter-spacing:.02em}
+.brand img{width:40px;height:40px;border-radius:50%}
+.links{display:flex;gap:26px;margin-left:auto;font-size:15px;color:var(--mute)}
+.links a{text-decoration:none}.links a:hover{color:var(--w)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:760px){.links{display:none}nav .btn{margin-left:auto;padding:0 14px;font-size:14px}}
+@media(max-width:400px){nav .brand{font-size:14px}}
+.btn,.brand{white-space:nowrap}
+</style>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="">Code Baithak</a>
+  <div class="links"><a href="#courses">Courses</a><a href="#ai" data-open-ai>AI Interview</a><a href="#rooms">Rooms</a><a href="#faq">FAQ</a><a href="course.html#my">My courses</a></div>
+  <a class="btn go" href="#ai" data-open-ai>Start free interview</a>
+</div></nav>
+
+<style>
+.hero{position:relative;padding:72px 0 96px;background-image:radial-gradient(circle at 2px 2px,rgba(249,115,22,.09) 1px,transparent 0);background-size:36px 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.chipline{display:inline-flex;align-items:center;gap:8px;background:var(--s2);border-radius:999px;padding:6px 14px 6px 10px;font:500 13px var(--lab);color:var(--o1)}
+.chipline i{width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 0 0 rgba(249,115,22,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(249,115,22,0)}100%{box-shadow:0 0 0 0 rgba(249,115,22,0)}}
+.hero h1{font-size:clamp(36px,5.6vw,66px);margin:22px 0 0}
+.hero h1 em{display:block;font-size:1.08em;line-height:1.05;margin-top:6px}
+.hero p{font-size:18px;color:var(--mute);max-width:52ch;margin:22px 0 32px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.term{position:relative;background:var(--term);border-radius:8px;box-shadow:0 30px 80px rgba(249,115,22,.10);overflow:hidden;transform:translateY(24px)}
+.term .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--s1)}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#3a3a3e}
+.term .bar i:first-child{background:var(--o)}
+.term .bar span{margin-left:auto;font:500 12px var(--lab);color:var(--dim)}
+.tbody{padding:20px;display:grid;gap:14px;font-size:15px}
+.ln .who{font:500 12px var(--lab);color:var(--dim);margin-bottom:4px}
+.ln .who b{font-weight:500;color:var(--b)}
+.q{font:600 18px/1.35 var(--hi);color:var(--w)}
+.ans{background:var(--s2);border-radius:6px;padding:10px 12px;color:#d4d4d8}
+.hfu{padding-left:12px;box-shadow:inset 3px 0 0 var(--o)}
+.hfu .who b{color:var(--o)}
+.cursor{display:inline-block;width:9px;height:18px;background:var(--o);vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.timer{display:flex;align-items:center;gap:10px;padding:12px 20px;background:var(--s1);font:500 13px var(--lab);color:var(--mute)}
+.timer .tr{flex:1;height:6px;background:var(--s3);border-radius:3px;overflow:hidden}
+.timer .tr i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--o),var(--o1))}
+.badge{position:absolute;left:-26px;top:-40px;z-index:2;width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 6px var(--bg)}
+.hero .note{font-size:13px;color:var(--dim);margin-top:36px}
+@media(max-width:900px){.hero{padding:48px 0 64px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.term{transform:none}.badge{left:auto;right:8px;top:-36px;width:72px;height:72px}.hero .note{margin-top:10px}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="chipline"><i></i>AI Interviewer is live</span>
+    <h1>Interview se pehle,<em>interview ka riyaz.</em></h1>
+    <p>Code Baithak builds AI practice rooms for Indian coders. Our interviewer listens to your answer and asks the follow-up a real panel would. No scripted question lists.</p>
+    <div class="ctas"><a class="btn go" href="#ai" data-open-ai>Start free interview</a><a class="btn alt" href="#courses">Explore courses</a></div>
+  </div>
+  <div style="position:relative">
+    <img class="badge" src="assets/logo.png" alt="Code Baithak logo">
+    <div class="term" aria-label="Example of an AI interview with a follow-up question">
+      <div class="bar"><i></i><i></i><i></i><span>baithak://interview · DSA</span></div>
+      <div class="tbody">
+        <div class="ln"><div class="who"><b>Interviewer</b> · Q2 of 5</div><div class="q">When would you pick a HashMap over a TreeMap?</div></div>
+        <div class="ln"><div class="who">You</div><div class="ans">When I need fast lookups and order doesn't matter. HashMap is O(1).</div></div>
+        <div class="ln hfu"><div class="who"><b>Follow-up 1</b> · based on your answer</div><div class="q">You said O(1). When does a HashMap lookup stop being O(1)? <span class="cursor"></span></div></div>
+      </div>
+      <div class="timer">1:14<div class="tr"><i></i></div>2:00</div>
+    </div>
+    <p class="note">Example exchange</p>
+  </div>
+</div></header>
+
+<style>
+.ai{background:var(--s1);border-radius:48px;margin:0 20px 64px;padding:8px 0 8px;animation:aiin .45s ease}
+@keyframes aiin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.aibar{display:flex;align-items:center;gap:16px;padding-top:24px}
+#ai #status{margin-left:auto;font:500 13px var(--lab);color:var(--mute);display:flex;align-items:center;gap:8px}
+#ai #status i{width:9px;height:9px;border-radius:50%;background:#3a3a3e;display:inline-block}
+#ai #status.live i{background:var(--o);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.aiclose{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--s3);color:#fff;font:500 14px Inter,sans-serif;cursor:pointer}
+#ai{--bg:#111112;--card:#212123;--ink:#fff;--mute:#a3a3ab;--line:#2e2e31;--red:#F97316;--blue:#15aefd;--stage:#0a0a0b;--on:#fff}
+#ai .btn{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--o1),var(--o));color:#1a0b00;font-weight:600;cursor:pointer}
+#ai .btn:disabled{opacity:.5;cursor:default}
+#ai .ghost{background:var(--s3);color:#fff}
+#ai button:focus-visible,#ai textarea:focus-visible,#ai input:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+#ai .ihero h2{font-size:clamp(30px,4vw,46px);margin:12px 0 0}
+#ai .ihero p{color:var(--mute);max-width:46ch;margin:16px 0 20px}
+#ai .ipts{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:#d4d4d8;font-size:15px}
+#ai .ipts li::before{content:"→ ";color:var(--o)}
+#ai #setup .wrap{padding-block:20px 36px}
+#ai #room .wrap{padding-block:20px 32px}
+#ai #report .wrap{padding-block:20px 40px}
+#ai .cfg{background:var(--card)}
+#ai .m.ai .t{background:var(--s3)}
+@media(max-width:820px){.ai{border-radius:28px;margin:0 12px 40px}}
+#ai #setup .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;padding-block:36px 48px;align-items:start}
+#ai .ihero h1{font-size:clamp(30px,4.4vw,48px)}
+#ai .ihero h1 em{font:600 1.05em/1.05 var(--hi);font-style:normal;color:var(--red);text-transform:none;display:block;margin-top:6px}
+#ai .ihero p{color:var(--mute);max-width:52ch;margin:16px 0 24px}
+#ai .demo{background:var(--stage);color:var(--on);border-radius:10px;padding:22px;display:grid;gap:14px}
+#ai .demo .who{font-size:13px;color:#8b949c}
+#ai .demo .q{font:600 20px/1.3 var(--hi)}
+#ai .demo .a{background:#1d2226;border-radius:10px;padding:12px 14px;font-size:15px;color:#c9d0d6}
+#ai .demo .fu{border-left:3px solid var(--red);padding-left:12px}
+#ai .demo small{font-size:13px;color:#8b949c}
+#ai .cfg{background:var(--card);border-radius:32px;padding:28px;display:grid;gap:22px}
+#ai .cfg h3{font-size:15px;margin-bottom:10px;font-family:Inter,sans-serif;font-weight:600}
+#ai .chips{display:flex;flex-wrap:wrap;gap:8px}
+#ai .chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px}
+#ai .chip[aria-pressed=true]{background:var(--red);color:#1a0b00;border-color:var(--red)}
+#ai .add{display:flex;gap:8px;margin-top:10px}
+#ai .add input{flex:1;min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 12px;font-size:16px}
+#ai .add button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 16px}
+#ai .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#ai .seg button{flex:1;min-height:44px;border:0;background:transparent;color:var(--ink);font-size:15px}
+#ai .seg button+button{border-left:1px solid var(--line)}
+#ai .seg button[aria-pressed=true]{background:var(--red);color:#1a0b00}
+#ai .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+#ai .switch{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px;cursor:pointer}
+#ai .switch input{width:20px;height:20px;accent-color:var(--red)}
+#ai #start{width:100%;min-height:52px;font-size:17px}
+#ai .note{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:860px){#ai #setup .wrap{grid-template-columns:minmax(0,1fr)}
+#ai .row2{grid-template-columns:minmax(0,1fr)}}
+#ai #room .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding-block:24px 40px}
+#ai .stage{background:var(--stage);color:var(--on);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:20px;min-height:460px;position:sticky;top:84px;align-self:start}
+#ai .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:#9aa4ad}
+#ai .pill{border:1px solid #3a4148;border-radius:999px;padding:3px 10px}
+#ai .pill.red{border-color:var(--red);color:#ff8a80}
+#ai #curQ{font:600 clamp(22px,2.6vw,30px)/1.25 var(--hi);text-transform:none;margin:0}
+#ai #curR{color:#aab3bb;margin:0;font-size:15px}
+#ai .clock{margin-top:auto;display:flex;align-items:center;gap:16px}
+#ai .clock svg{width:88px;height:88px;flex:none}
+#ai .clock circle{fill:none;stroke-width:7}
+#ai #ring{stroke:var(--red);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1s linear}
+#ai #ringTxt{font:700 20px Montserrat,sans-serif;fill:#fff}
+#ai .clock p{margin:0;font-size:14px;color:#9aa4ad}
+#ai .side{display:flex;flex-direction:column;gap:14px}
+#ai #log{background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px;max-height:52vh;overflow:auto}
+#ai .m{max-width:88%}
+#ai .m .w{font-size:13px;color:var(--mute);margin-bottom:3px}
+#ai .m .t{padding:10px 14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#ai .m.ai .t{background:var(--bg)}
+#ai .m.ai .t span{display:block;color:var(--mute);font-size:15px;margin-bottom:4px}
+#ai .m.ai.fu .t{border-left:3px solid var(--red)}
+#ai .m.you{align-self:flex-end}
+#ai .m.you .t{background:rgba(249,115,22,.16);color:#fff}
+#ai .typing{color:var(--mute);font-size:15px}
+#ai .typing::after{content:"...";animation:dots 1.2s steps(4) infinite;display:inline-block;width:1.5em;overflow:hidden;vertical-align:bottom}
+@keyframes dots{0%{width:0}100%{width:1.5em}}
+#ai .compose{background:var(--card);border-radius:24px;padding:14px;display:grid;gap:10px}
+#ai #ans{width:100%;min-height:120px;resize:vertical;border:0;background:transparent;color:var(--ink);font:16px/1.5 Inter,sans-serif}
+#ai #ans:focus{outline:none}
+#ai #partial{font-size:14px;color:var(--mute);min-height:1em;margin:0}
+#ai .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#ai .bar .sp{flex:1}
+#ai #mic[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+#ai .err{color:var(--red);font-size:14px;margin:0}
+@media(max-width:860px){#ai #room .wrap{grid-template-columns:minmax(0,1fr)}
+#ai .stage{position:static;min-height:0}
+#ai #log{max-height:none}}
+#ai #report .wrap{padding-block:32px 56px;display:grid;gap:22px}
+#ai .score{background:var(--stage);color:var(--on);border-radius:10px;padding:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+#ai #big{font:700 clamp(60px,9vw,100px)/1 var(--head)}
+#ai #big small{font-size:.3em;color:#8b949c}
+#ai #verdict{font:600 clamp(28px,3.5vw,40px)/1.1 var(--hi);text-transform:none;color:var(--o1)}
+#ai #verdict.bad{color:#ff8a80}
+#ai #summary{color:#c3cad0;margin:10px 0 0;max-width:65ch}
+#ai .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#ai .box{background:var(--card);border-radius:28px;padding:24px}
+#ai .box h3{font-size:20px;margin-bottom:12px}
+#ai .box ul{margin:0;padding-left:18px;display:grid;gap:8px}
+#ai .tb{display:grid;gap:12px}
+#ai .tr{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:15px}
+#ai .tr .track{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+#ai .tr .fill{height:100%;background:var(--blue);border-radius:6px}
+#ai .tr .fill.low{background:var(--red)}
+#ai .tr b{text-align:right}
+#ai .acts{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){#ai .grid3{grid-template-columns:minmax(0,1fr)}
+#ai .score{grid-template-columns:minmax(0,1fr)}
+#ai .tr{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.6em}}
+</style>
+<section class="ai" id="ai" hidden aria-label="AI Interviewer">
+  <div class="wrap aibar"><span class="lab">baithak://interview</span><div id="status"><i></i><span id="statusText">Ready</span></div><button type="button" class="aiclose" id="aiClose">Close</button></div>
+<div id="setup"><div class="wrap">
+  <section class="ihero">
+    <span class="lab">// live room</span>
+    <h2>AI <em>Interviewer</em></h2>
+    <p>Pick your topics and settings. You get one question at a time, and the interviewer follows up on whatever you say.</p>
+    <ul class="ipts"><li>Up to 2 follow-ups on every question</li><li>Countdown timer on each answer</li><li>Type or speak your answers</li><li>Scorecard with what to fix next</li></ul>
+  </section>
+
+  <section class="cfg" aria-label="Interview settings">
+    <div>
+      <h3>Topics</h3>
+      <div class="chips" id="chips"></div>
+      <form class="add" id="addForm"><input id="custom" placeholder="Add your own topic, e.g. Docker" maxlength="40" aria-label="Custom topic"><button>Add</button></form>
+    </div>
+    <div>
+      <h3>Level</h3>
+      <div class="seg" id="level"><button type="button" data-v="Fresher" aria-pressed="true">Fresher</button><button type="button" data-v="Mid-level (2-5 yrs)">Mid</button><button type="button" data-v="Senior (5+ yrs)">Senior</button></div>
+    </div>
+    <div class="row2">
+      <div><h3>Main questions</h3><div class="seg" id="count"><button type="button" data-v="3">3</button><button type="button" data-v="5" aria-pressed="true">5</button><button type="button" data-v="8">8</button></div></div>
+      <div><h3>Time per answer</h3><div class="seg" id="secs"><button type="button" data-v="60">1 min</button><button type="button" data-v="120" aria-pressed="true">2 min</button><button type="button" data-v="180">3 min</button></div></div>
+    </div>
+    <label class="switch" id="voiceWrap" hidden><input type="checkbox" id="voice"> Read questions aloud</label>
+    <button class="btn" id="start">Start interview</button>
+    <p class="note">Each main question can get up to 2 follow-ups, based on your answer.</p>
+  </section>
+</div></div>
+<div id="room" hidden><div class="wrap">
+  <section class="stage" aria-live="polite">
+    <div class="meta"><span class="pill" id="qNo">Q1</span><span class="pill" id="qTopic"></span><span class="pill red" id="qKind" hidden>Follow-up</span></div>
+    <p id="curR"></p>
+    <h2 id="curQ">Getting your interviewer ready</h2>
+    <div class="clock">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" stroke="#262c31"/><circle id="ring" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="0"/><text id="ringTxt" x="50" y="58" text-anchor="middle">2:00</text></svg>
+      <p id="clockNote">Time for this answer. When it runs out, what you've written is sent.</p>
+    </div>
+  </section>
+  <section class="side">
+    <div id="log" aria-label="Transcript"></div>
+    <form class="compose" id="form">
+      <textarea id="ans" placeholder="Type your answer. Explain your thinking, like you would out loud." aria-label="Your answer"></textarea>
+      <p id="partial"></p>
+      <p class="err" id="err" hidden></p>
+      <div class="bar">
+        <button type="button" class="btn ghost" id="mic" hidden aria-pressed="false">Speak</button>
+        <button type="button" class="btn ghost" id="idk">I don't know</button>
+        <span class="sp"></span>
+        <button type="button" class="btn ghost" id="endBtn">End</button>
+        <button class="btn" id="send">Submit answer</button>
+      </div>
+    </form>
+  </section>
+</div></div>
+<div id="report" hidden><div class="wrap">
+  <section class="score"><div id="big">0<small>/100</small></div><div><h2 id="verdict"></h2><p id="summary"></p></div></section>
+  <section class="box"><h3>Score by topic</h3><div class="tb" id="tbars"></div></section>
+  <section class="grid3">
+    <div class="box"><h3>Strengths</h3><ul id="str"></ul></div>
+    <div class="box"><h3>Work on</h3><ul id="imp"></ul></div>
+    <div class="box"><h3>Practice next</h3><ul id="nxt"></ul></div>
+  </section>
+  <div class="acts"><button class="btn" id="again">Practice again</button><button class="btn ghost" id="copy">Copy transcript</button><span id="copied" class="note" style="align-self:center"></span></div>
+</div></div>
+</section>
+
+<style>
+.diff{background:var(--s1);border-radius:48px;margin:0 20px;padding:44px 0}
+.diff .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.diff h3{font:600 22px/1.25 var(--hi);text-transform:none;letter-spacing:0;margin-bottom:6px}
+.diff p{margin:0;color:var(--mute);font-size:15px}
+.diff .lab{display:block;margin-bottom:10px}
+@media(max-width:820px){.diff{border-radius:28px;margin:0 12px}.diff .wrap{grid-template-columns:minmax(0,1fr);gap:26px}}
+</style>
+<section class="diff" aria-label="What's different"><div class="wrap">
+  <div><span class="lab">// listens</span><h3>Follows up on what you said</h3><p>Vague answer? It digs in. Strong answer? It moves on and raises the bar.</p></div>
+  <div><span class="lab">// desi context</span><h3>Built for Indian placements</h3><p>GD rounds, project vivas, CTC talks. The rounds big global tools ignore.</p></div>
+  <div><span class="lab">// no setup</span><h3>Open, pick, practise</h3><p>Runs in the browser. Type or speak your answers, get a scorecard at the end.</p></div>
+</div></section>
+
+<style>
+.rooms{padding:110px 0 40px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.sh h2{font-size:clamp(28px,4vw,46px)}
+.sh p{color:var(--mute);max-width:44ch;margin:0}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+.room{background:var(--s2);border-radius:32px;padding:28px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.room h3{font-size:20px}
+.room p{margin:0;color:var(--mute);font-size:15px}
+.room .st{font:500 12px var(--lab);align-self:flex-start;padding:4px 10px;border-radius:999px;background:var(--s3);color:var(--mute)}
+.room .ico{font:600 44px/1 var(--hi);color:var(--s3);position:absolute;right:22px;top:16px}
+.live{grid-row:span 2;background:linear-gradient(160deg,#2a1608 0%,var(--s2) 55%);padding:36px}
+.live .st{background:rgba(249,115,22,.16);color:var(--o1)}
+.live h3{font-size:clamp(24px,2.6vw,32px);margin-top:6px}
+.live p{font-size:16px}
+.live ul{margin:4px 0 8px;padding:0;list-style:none;display:grid;gap:10px;color:#d4d4d8;font-size:15px}
+.live li::before{content:"→ ";color:var(--o)}
+.live .btn{margin-top:auto;align-self:flex-start}
+.live .ico{color:rgba(249,115,22,.25);font-size:64px}
+@media(max-width:980px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.live{grid-column:span 2;grid-row:auto}}
+@media(max-width:600px){.rgrid{grid-template-columns:minmax(0,1fr)}.live{grid-column:auto}}
+</style>
+<style>
+.courses{padding:110px 0 30px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.course{background:var(--s2);border-radius:32px;overflow:hidden;display:flex;flex-direction:column}
+.course .file{background:var(--term);padding:14px 22px;font:500 13px var(--lab);color:var(--dim);display:flex;gap:10px;align-items:center}
+.course .file b{font-weight:500}
+.course .file i{margin-left:auto;font-style:normal;color:var(--b)}
+.course .cb{padding:26px 28px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.course h3{font-size:clamp(20px,2.2vw,26px)}
+.course .tag{font:500 13px var(--lab);color:var(--o1)}
+.course p{margin:0;color:var(--mute);font-size:15px}
+.course ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:#d4d4d8}
+.course li::before{content:"→ ";color:var(--o)}
+.course .cf{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.course .cf .pr{font:700 26px var(--head);color:#fff}
+.course .cf .pr small{font:500 13px Inter,sans-serif;color:var(--mute)}
+.course .btn{min-height:44px;font-size:15px}
+.course.ip .cb{background:linear-gradient(160deg,#2a1608 0%,var(--s2) 60%)}
+.course.fr .cb{background:linear-gradient(160deg,#06263a 0%,var(--s2) 60%)}
+.course.fr .tag{color:var(--b)}
+@media(max-width:820px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="courses" id="courses"><div class="wrap">
+  <div class="sh"><h2>Learning <em>paths</em></h2><p>Video courses in Hinglish. Start with a free course, or pay once for a full path and watch forever.</p></div>
+  <div class="cgrid" id="cgrid"></div>
+</div></section>
+
+<section class="rooms" id="rooms"><div class="wrap">
+  <div class="sh"><h2>Practice <em>rooms</em></h2><p>Each room simulates one high-pressure moment of a tech career. One is open, more are on the way.</p></div>
+  <div class="rgrid" id="rgrid">
+    <article class="room live">
+      <span class="ico">?!</span>
+      <span class="st">Live · free to try</span>
+      <h3>AI Interviewer</h3>
+      <p>Pick your topics, level and time per answer. One question at a time, up to two follow-ups on each, then a scored report.</p>
+      <ul><li>DSA, JavaScript, Java, Python, SQL, System Design, HR and your own topics</li><li>Countdown timer on every answer</li><li>Speak or type your answers</li><li>Scorecard by topic with what to fix next</li></ul>
+      <a class="btn go" href="#ai" data-open-ai>Start interview</a>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.how{padding:90px 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{background:var(--s1);border-radius:32px;padding:30px}
+.step .lab{display:block;margin-bottom:28px;color:var(--o)}
+.step h3{font-size:19px;margin-bottom:10px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how" id="how"><div class="wrap">
+  <div class="sh"><h2>How a <em>baithak</em> runs</h2><p>About 15 minutes for a five-question interview.</p></div>
+  <div class="steps">
+    <div class="step"><span class="lab">step_01</span><h3>Pick your round</h3><p>Choose topics, your level (fresher, mid or senior), how many questions and how long you get per answer.</p></div>
+    <div class="step"><span class="lab">step_02</span><h3>Answer. Get grilled.</h3><p>The AI reads every answer. Missed an edge case or said something half-right? Expect a follow-up on exactly that.</p></div>
+    <div class="step"><span class="lab">step_03</span><h3>Read your scorecard</h3><p>An honest score out of 100, a verdict, topic-wise bars, strengths, gaps and three things to practise next.</p></div>
+  </div>
+</div></section>
+
+<style>
+.card{background:var(--s1);border-radius:48px;margin:0 20px;padding:72px 0}
+.card .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.card h2{font-size:clamp(28px,4vw,44px)}
+.card p{color:var(--mute);font-size:17px;margin:18px 0 0;max-width:46ch}
+.sc{background:var(--term);border-radius:8px;padding:28px;display:grid;gap:22px}
+.sc .top{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.sc .num{font:700 72px/1 var(--head)}
+.sc .num small{font-size:20px;color:var(--dim)}
+.sc .vd{font:600 26px var(--hi);color:var(--o1)}
+.sc .sm{font-size:14px;color:var(--mute);margin-top:4px}
+.bars{display:grid;gap:12px}
+.br{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.8em;gap:12px;align-items:center;font-size:14px}
+.br .t{height:10px;background:var(--s2);border-radius:5px;overflow:hidden}
+.br .t i{display:block;height:100%;border-radius:5px;background:var(--b)}
+.br .t i.lo{background:var(--o)}
+.br b{text-align:right;font:500 14px var(--lab)}
+.sc .fx{background:var(--s2);border-radius:6px;padding:12px 14px;font-size:14px;color:#d4d4d8}
+.sc .fx span{color:var(--o)}
+@media(max-width:860px){.card{border-radius:28px;margin:0 12px;padding:48px 0}.card .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="card" aria-label="Scorecard"><div class="wrap">
+  <div>
+    <span class="lab">// the report</span>
+    <h2 style="margin-top:12px">Feedback that <em>actually helps</em></h2>
+    <p>No "great job!" for a weak answer. The report points to what you said, where it fell short, and what to practise before the real round.</p>
+  </div>
+  <div class="sc" aria-label="Sample scorecard">
+    <div class="top"><div class="num" id="scNum">72<small>/100</small></div><div><div class="vd">Hire</div><div class="sm">Fresher · DSA, JavaScript, SQL</div></div></div>
+    <div class="bars" id="bars"></div>
+    <div class="fx"><span>Work on:</span> you named the right data structure but skipped the worst case twice. Say the complexity before you're asked.</div>
+    <p class="note" style="margin:0;font-size:12px;color:var(--dim)">Sample scorecard</p>
+  </div>
+</div></section>
+
+<style>
+.faq{padding:110px 0 90px}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+.faq h2{font-size:clamp(28px,4vw,44px)}
+.qs{display:grid;gap:12px}
+details{background:var(--s1);border-radius:24px;padding:0 24px}
+details[open]{background:var(--s2)}
+summary{cursor:pointer;list-style:none;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 22px var(--lab);color:var(--o)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 22px;color:var(--mute);font-size:15px}
+@media(max-width:820px){.faq .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<section class="faq" id="faq"><div class="wrap">
+  <h2>Sawaal <em>jawab</em></h2>
+  <div class="qs" id="qs"></div>
+</div></section>
+
+<style>
+.cta{margin:0 20px 20px;border-radius:48px;background:linear-gradient(135deg,var(--o1),var(--o));color:#1a0b00;padding:72px 0}
+.cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cta h2{font-size:clamp(28px,4.4vw,50px);max-width:16ch}
+.cta h2 em{color:#fff}
+.cta p{margin:14px 0 0;font-size:17px;max-width:46ch;color:#3a1a03}
+.cta .row{display:flex;gap:12px;flex-wrap:wrap}
+.cta .dk{background:#111112;color:#fff}
+.cta .lt{background:rgba(255,255,255,.35);color:#1a0b00}
+@media(max-width:820px){.cta{border-radius:28px;margin:0 12px 12px;padding:48px 0}}
+</style>
+<section class="cta"><div class="wrap">
+  <div><h2>Baithak <em>lagao.</em> Practice today.</h2><p>Your first mock interview takes 15 minutes. Follow @code_baithak to hear when the next rooms open.</p></div>
+  <div class="row"><a class="btn dk" href="#ai" data-open-ai>Start free interview</a><a class="btn lt" href="https://www.instagram.com/code_baithak/">Follow on Instagram</a></div>
+</div></section>
+
+<style>
+footer{padding:40px 0 48px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+footer .brand{color:var(--w)}
+footer .fl{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+footer .fl a{text-decoration:none}footer .fl a:hover{color:var(--w)}
+</style>
+<footer><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="">Code Baithak</a>
+  <span>© 2026 Code Baithak · codebaithak.com</span>
+  <div class="fl"><a href="#courses">Courses</a><a href="#ai" data-open-ai>AI Interviewer</a><a href="#rooms">Rooms</a><a href="#faq">FAQ</a><a href="https://www.instagram.com/code_baithak/">Instagram</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#refunds">Refunds</a><a href="legal.html#contact">Contact</a></div>
+</div></footer>
+
+<script>
+{
+
+const DEMO=[{"id":"coding-basics","title":"Coding Basics","tag":"Free course","file":"hello_world.py","price":0,"tagline":"Your first steps in programming, from zero.","points":["How a program runs","Variables, conditions and loops","Functions explained simply","Solving your first 10 problems"],"lessons":[{"id":"intro","title":"What is programming?","duration":"10 min"},{"id":"variables","title":"Variables and data types","duration":"20 min"}]},{"id":"web-dev","title":"Web Development","tag":"MERN stack","file":"web_dev.jsx","price":1499,"tagline":"Build and deploy real full-stack apps.","points":["HTML, CSS and JavaScript fundamentals","React with hooks and state management","REST APIs with Node.js and Express","MongoDB, auth and deploying your app"],"lessons":[{"id":"intro","title":"Welcome + how this course works","duration":"5 min","free":true,"drive":"REPLACE_ME"},{"id":"html-css","title":"HTML & CSS in one sitting","duration":"40 min"},{"id":"js-basics","title":"JavaScript basics","duration":"45 min"}]},{"id":"dsa","title":"DSA Mastery","tag":"C++ / Java","file":"dsa.cpp","price":999,"tagline":"Pattern-based problem solving for coding rounds.","points":["Arrays, strings, hashing and two pointers","Recursion, backtracking and dynamic programming","Trees, graphs and heaps","Solving unseen problems under time pressure"],"lessons":[{"id":"intro","title":"How to study DSA (and not forget it)","duration":"8 min","free":true,"drive":"REPLACE_ME"},{"id":"arrays","title":"Arrays & two pointers","duration":"35 min"},{"id":"hashing","title":"Hashing patterns","duration":"30 min"}]},{"id":"system-design","title":"System Design","tag":"HLD + LLD","file":"system_design.md","price":1299,"tagline":"Design systems the way interviewers expect.","points":["Scaling, caching and load balancing","Databases, indexing and sharding","Designing a URL shortener, chat app and feed","Low-level design with OOP and patterns"],"lessons":[{"id":"intro","title":"What interviewers look for","duration":"10 min","free":true,"drive":"REPLACE_ME"},{"id":"scaling","title":"Scaling 101","duration":"30 min"}]},{"id":"interview-prep","title":"Interview Prep","tag":"Mock rounds","file":"interview_prep.sh","price":499,"tagline":"Turn knowledge into offers.","points":["Resume and project storytelling","CS fundamentals revision: OS, DBMS, CN","HR and behavioral answers that sound like you","Unlimited practice with the AI Interviewer"],"lessons":[{"id":"intro","title":"The 30-day plan","duration":"7 min","free":true,"drive":"REPLACE_ME"},{"id":"resume","title":"Resume that gets shortlisted","duration":"25 min"}]}];/*/DEMO*/
+const inr=n=>n?"₹"+Number(n).toLocaleString("en-IN"):"Free";
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const drawCourses=list=>{document.getElementById("cgrid").innerHTML=list.map(c=>`<article class="course${c.price===0?" fr":c.id==="interview-prep"?" ip":""}"><div class="file"><b>${esc(c.file)}</b><i>${esc(c.tag)}</i></div><div class="cb"><span class="tag">// ${esc(c.tag)}</span><h3>${esc(c.title)}</h3><p>${esc(c.tagline)}</p><ul>${c.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="cf"><span class="pr">${inr(c.price)}<small> · ${c.lessons.length} lessons</small></span><a class="btn go" href="course.html#${esc(c.id)}">${c.price?"View course":"Start free"}</a></div></div></article>`).join("")};
+drawCourses(DEMO);
+fetch("/api/courses").then(r=>r.ok?r.json():null).then(l=>{if(Array.isArray(l)&&l.length)drawCourses(l)}).catch(()=>{});
+
+const aiSec=document.getElementById("ai");
+function openAI(e){
+  if(e)e.preventDefault();
+  const was=aiSec.hidden;aiSec.hidden=false;
+  if(was)document.dispatchEvent(new Event("ai:open"));
+  requestAnimationFrame(()=>aiSec.scrollIntoView({behavior:"smooth",block:"start"}));
+}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-open-ai]");if(a)openAI(e)});
+document.getElementById("aiClose").addEventListener("click",()=>{aiSec.hidden=true;document.dispatchEvent(new Event("ai:close"));document.getElementById("top").scrollIntoView({behavior:"smooth"})});
+if(location.hash==="#ai")openAI();
+window.addEventListener("hashchange",()=>{if(location.hash==="#ai")openAI()});
+
+const soon=[
+  ["GD Room","Join a group discussion with AI participants: the dominator, the interrupter, the fact-checker. A moderator scores how you enter, hold ground and summarise.","GD"],
+  ["Project Viva","Share your final-year project. A strict AI external examiner questions you on your own code and design choices.","{ }"],
+  ["2 AM Incident","Production is down and your manager keeps pinging. Ask for the right logs, find the bug, explain it calmly.","!!"],
+  ["CTC Negotiation","An AI HR offers 12 LPA with 8 fixed. Decode the breakdown, handle the current-CTC question, negotiate.","₹"]
+];
+document.getElementById("rgrid").insertAdjacentHTML("beforeend",soon.map(([t,d,i])=>`<article class="room"><span class="ico">${i}</span><span class="st">Coming soon</span><h3>${t}</h3><p>${d}</p></article>`).join(""));
+
+const bars=[["DSA",7],["JavaScript",8],["SQL",5],["Communication",7]];
+document.getElementById("bars").innerHTML=bars.map(([n,s])=>`<div class="br"><span>${n}</span><div class="t"><i class="${s<6?"lo":""}" style="width:${s*10}%"></i></div><b>${s}/10</b></div>`).join("");
+
+const faq=[
+  ["Is the AI Interviewer free?","Yes, it's free to try right now."],
+  ["Are there free courses?","Yes. Free courses just need a quick login with Google or email, then they stay in My courses."],
+  ["How do I buy a course?","Open the course, log in with Google or your email, and pay with UPI, card or netbanking through Razorpay. The course unlocks right away and stays in My courses."],
+  ["How long do I get access?","Lifetime. Pay once and watch as many times as you like, including lessons added later."],
+  ["Which topics can I practise?","DSA, JavaScript, Python, Java, React, Node.js, SQL & DBMS, OOP, Operating Systems, Computer Networks, System Design, Git and HR / behavioral. You can also type in your own topic."],
+  ["Do I need to install anything?","No. It runs in your browser on laptop or phone. Voice answers work best in Chrome or Edge."],
+  ["Is it in Hinglish?","The interviewer asks questions in English, like most real interviews, but you can answer in Hinglish and it will understand you."],
+  ["Do you save my answers?","No. Your interview stays in your browser tab and isn't stored on our servers. Use Copy transcript on the report if you want to keep it."],
+  ["Is the AI's score my real chance of selection?","No. It's a practice signal to show you where you're weak, not a prediction. Use it to decide what to revise next."]
+];
+document.getElementById("qs").innerHTML=faq.map(([q,a],i)=>`<details${i===0?" open":""}><summary>${q}</summary><p>${a}</p></details>`).join("");
+}
+</script>
+<script>
+{
+const TOPICS=["DSA","JavaScript","Python","Java","React","Node.js","SQL & DBMS","OOP","Operating Systems","Computer Networks","System Design","Git","HR / Behavioral"];
+const S={topics:new Set(["DSA","JavaScript"]),extra:[],level:"Fresher",count:5,secs:120,voice:false,log:[],main:0,fu:0,busy:false,timer:null,left:0,topic:"",scores:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- prompts (same as prompts.js on the server) ---------- */
+const fmtLog=log=>log.length?log.map(m=>`${m.who}: ${m.text}`).join("\n"):"(Interview is just starting. Greet the candidate in one short line in \"reaction\" and ask the first question.)";
+function turnPrompt(s){return `You are "Baithak", the AI technical interviewer for Code Baithak, a coding education brand. Run a realistic, live mock interview.
+Candidate level: ${s.level}. Topics chosen by the candidate: ${s.topics.join(", ")}.
+Planned main questions: ${s.count}. Main questions asked so far: ${s.main}. Follow-ups already asked on the current main question: ${s.fu} (max 2).
+
+Rules:
+- Ask exactly one question at a time, short enough to say aloud (max ~35 words). No code blocks; short inline code is fine.
+- After each candidate answer, judge it honestly. If it is vague, partly right, or mentions something worth probing (a trade-off, time/space complexity, an edge case, a real-world use, "why"), ask a FOLLOW-UP that builds directly on what they just said and refers to their words.
+- If the answer is solid and complete, or 2 follow-ups were already asked, or they said they don't know, move to the NEXT main question, rotating to a different topic from the list.
+- Match difficulty to the level. Go slightly harder when they do well, ease off when they struggle.
+- "reaction": one brief natural line reacting to the last answer, like a human interviewer. No gushing. If they made a mistake, correct it in a few words. For the very first question, a short greeting.
+- If ${s.count} main questions have been asked and the current one is resolved, use action "end" (question can be a short closing line).
+- An answer containing "[time up]" ran out of time: treat it as incomplete.
+
+Return ONLY a JSON object, nothing else:
+{"action":"followup"|"next"|"end","reaction":string,"question":string,"topic":string,"answer_score":number|null}
+answer_score = 0-10 rating of the candidate's LAST answer (null if there is no answer yet).
+
+Transcript so far:
+${fmtLog(s.log)}`}
+function reportPrompt(s){return `You were the technical interviewer in this Code Baithak mock interview. Level: ${s.level}. Topics: ${s.topics.join(", ")}.
+Write an honest, specific evaluation of the candidate based only on the transcript. Reference what they actually said.
+
+Return ONLY a JSON object, nothing else:
+{"overall":0-100,"verdict":"Strong hire"|"Hire"|"Borderline"|"Not yet","summary":"2 sentences","topics":[{"name":string,"score":0-10}],"strengths":[3 short strings],"improve":[3 short strings],"next_steps":[3 short, concrete practice actions]}
+
+Transcript:
+${fmtLog(s.log)}`}
+
+/* ---------- AI + voice adapters: Claude artifact, or your own server ---------- */
+const inClaude=!!(window.claude&&window.claude.use);
+const aiP=inClaude?claude.use("sample").catch(()=>null):Promise.resolve(null);
+let tts=null,dict=null,rec=null;
+if(inClaude){
+  claude.use("tts").then(t=>{if(t){tts=t;$("voiceWrap").hidden=false}}).catch(()=>{});
+  claude.use("dictation").then(d=>{if(d){dict=d;setupDict()}}).catch(()=>{});
+}else{
+  if("speechSynthesis" in window)$("voiceWrap").hidden=false;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR)setupSR(SR);
+}
+function state(){return{topics:[...S.topics],level:S.level,count:S.count,main:S.main,fu:S.fu,log:S.log}}
+async function ai(kind){
+  if(inClaude){
+    const sample=await aiP;
+    if(!sample)throw new Error("AI isn't available in this view.");
+    const r=await sample(kind==="turn"?turnPrompt(state()):reportPrompt(state()),{cache:false,modelTier:"default"});
+    return parseJSON(r.text);
+  }
+  const res=await fetch("/api/interview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,state:state()})});
+  if(!res.ok)throw new Error(res.status===429?"Too many requests. Wait a minute and try again.":"The interviewer couldn't respond. Try again.");
+  return parseJSON((await res.json()).text);
+}
+function parseJSON(t){const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("Unexpected reply. Try again.");return JSON.parse(t.slice(a,b+1))}
+function speak(text){
+  if(!S.voice||!text)return;
+  if(tts){tts.speak(text).catch(()=>{});return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-IN";speechSynthesis.speak(u)}catch(e){}
+}
+function stopSpeak(){try{tts?tts.stop():speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- setup screen ---------- */
+function renderChips(){
+  $("chips").innerHTML=TOPICS.concat(S.extra).map(t=>`<button type="button" class="chip" aria-pressed="${S.topics.has(t)}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+  $("start").disabled=!S.topics.size;
+}
+renderChips();
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const t=b.dataset.t;S.topics.has(t)?S.topics.delete(t):S.topics.add(t);renderChips()});
+$("addForm").addEventListener("submit",e=>{e.preventDefault();const v=$("custom").value.trim();if(!v)return;if(!TOPICS.includes(v)&&!S.extra.includes(v))S.extra.push(v);S.topics.add(v);$("custom").value="";renderChips()});
+for(const id of ["level","count","secs"]){
+  $(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of $(id).children)x.setAttribute("aria-pressed",x===b);S[id]=id==="level"?b.dataset.v:+b.dataset.v});
+}
+$("voice").addEventListener("change",e=>S.voice=e.target.checked);
+$("start").addEventListener("click",()=>{
+  Object.assign(S,{log:[],main:0,fu:0,scores:[],topic:""});
+  $("log").innerHTML="";$("ans").value="";
+  show("room");turn(null);
+});
+function show(id){for(const s of ["setup","room","report"])$(s).hidden=s!==id;$("ai").scrollIntoView({behavior:"smooth",block:"start"})}
+function setStatus(t,live){$("statusText").textContent=t;$("status").classList.toggle("live",!!live)}
+
+/* ---------- interview loop ---------- */
+function addMsg(kind,text,sub,label){
+  const d=document.createElement("div");d.className="m "+kind+(label==="Follow-up"?" fu":"");
+  const w=document.createElement("div");w.className="w";w.textContent=kind==="you"?"You":"Interviewer"+(label?" · "+label:"");
+  const t=document.createElement("div");t.className="t";
+  if(sub){const s=document.createElement("span");s.textContent=sub;t.append(s)}
+  t.append(document.createTextNode(text));
+  d.append(w,t);$("log").append(d);d.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function typing(on){
+  let el=$("typing");
+  if(on&&!el){el=document.createElement("div");el.id="typing";el.className="typing";el.textContent="Interviewer is thinking";$("log").append(el);el.scrollIntoView({block:"nearest"})}
+  if(!on&&el)el.remove();
+}
+function setBusy(b){S.busy=b;for(const id of ["send","idk","mic","ans"])$(id).disabled=b;typing(b);setStatus(b?"Thinking":"Your turn",!b)}
+function showErr(m){$("err").textContent=m;$("err").hidden=!m}
+
+async function turn(answer){
+  stopTimer();showErr("");
+  if(answer!=null){addMsg("you",answer);S.log.push({who:"Candidate",text:answer})}
+  setBusy(true);
+  let r;
+  try{r=await ai("turn")}
+  catch(e){
+    if(answer!=null){S.log.pop();$("log").lastChild.remove();$("ans").value=answer}
+    setBusy(false);showErr((e&&e.message)||"Something went wrong. Try again.");
+    if(answer==null){$("curQ").textContent="Couldn't start the interview.";$("send").disabled=true;$("idk").disabled=true}
+    setStatus("Error");return;
+  }
+  if(answer!=null&&typeof r.answer_score==="number")S.scores.push({topic:S.topic,score:r.answer_score});
+  const isFU=r.action==="followup"&&S.main>0&&S.fu<2;
+  if(r.action==="end"||(!isFU&&S.main>=S.count)){setBusy(false);return finish(r.question)}
+  if(isFU)S.fu++;else{S.main++;S.fu=0}
+  S.topic=r.topic||S.topic;
+  const q=String(r.question||""),re=String(r.reaction||"");
+  S.log.push({who:"Interviewer",text:(re?re+" ":"")+q});
+  addMsg("ai",q,re,isFU?"Follow-up":"Q"+S.main);
+  $("qNo").textContent=`Q${S.main} of ${S.count}`;
+  $("qTopic").textContent=S.topic;$("qTopic").hidden=!S.topic;
+  $("qKind").hidden=!isFU;$("qKind").textContent=isFU?`Follow-up ${S.fu}`:"";
+  $("curR").textContent=re;$("curQ").textContent=q;
+  setBusy(false);$("ans").focus({preventScroll:true});
+  speak((re?re+" ":"")+q);
+  startTimer();
+}
+function submit(text){if(S.busy)return;stopDict();turn(text)}
+$("form").addEventListener("submit",e=>{e.preventDefault();const v=$("ans").value.trim();if(!v){showErr("Type an answer, or press I don't know.");return}$("ans").value="";$("partial").textContent="";submit(v)});
+$("ans").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();$("form").requestSubmit()}});
+$("idk").addEventListener("click",()=>{$("ans").value="";submit("I don't know this one.")});
+$("endBtn").addEventListener("click",()=>{if(!S.busy)finish()});
+
+/* ---------- timer ---------- */
+const C=263.9;
+function drawClock(){
+  const m=Math.floor(S.left/60),s=S.left%60;
+  $("ringTxt").textContent=`${m}:${String(s).padStart(2,"0")}`;
+  $("ring").style.strokeDashoffset=C*(1-S.left/S.secs);
+}
+function startTimer(){S.left=S.secs;drawClock();S.timer=setInterval(()=>{S.left--;drawClock();if(S.left<=0){stopTimer();const v=$("ans").value.trim();$("ans").value="";submit((v||"(no answer)")+" [time up]")}},1000)}
+function stopTimer(){clearInterval(S.timer);S.timer=null}
+function resumeTimer(){if(S.timer||S.busy||$("room").hidden||S.left<=0)return;drawClock();S.timer=setInterval(()=>{S.left--;drawClock();if(S.left<=0){stopTimer();const v=$("ans").value.trim();$("ans").value="";submit((v||"(no answer)")+" [time up]")}},1000)}
+document.addEventListener("ai:close",()=>{stopTimer();stopDict();stopSpeak()});
+document.addEventListener("ai:open",resumeTimer);
+
+/* ---------- dictation ---------- */
+let listening=false;
+function setMic(on){listening=on;$("mic").setAttribute("aria-pressed",on);$("mic").textContent=on?"Stop":"Speak";if(!on)$("partial").textContent=""}
+function append(t){const a=$("ans");a.value=(a.value&&!/\s$/.test(a.value)?a.value+" ":a.value)+t}
+function setupDict(){
+  $("mic").hidden=false;
+  dict.onPartial(({text})=>$("partial").textContent=text);
+  dict.onFinal(({text})=>{append(text);$("partial").textContent=""});
+  dict.onState(({state})=>setMic(state==="listening"));
+  $("mic").addEventListener("click",()=>{
+    if(listening){dict.stop().catch(()=>{});return}
+    stopSpeak();
+    dict.start().catch(e=>{if(e&&e.code==="not_granted")$("mic").hidden=true});
+  });
+}
+function setupSR(SR){
+  $("mic").hidden=false;
+  $("mic").addEventListener("click",()=>{
+    if(listening){rec&&rec.stop();return}
+    stopSpeak();
+    rec=new SR();rec.lang="en-IN";rec.interimResults=true;rec.continuous=true;
+    rec.onresult=e=>{let p="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)append(r[0].transcript.trim());else p+=r[0].transcript}$("partial").textContent=p};
+    rec.onend=()=>setMic(false);rec.onerror=()=>setMic(false);
+    try{rec.start();setMic(true)}catch(e){}
+  });
+}
+function stopDict(){if(!listening)return;try{dict?dict.stop():rec&&rec.stop()}catch(e){}}
+
+/* ---------- report ---------- */
+async function finish(closing){
+  stopTimer();stopDict();stopSpeak();
+  if(!S.log.some(m=>m.who==="Candidate")){setStatus("Ready");show("setup");return}
+  if(closing)addMsg("ai",closing,"","Wrap-up");
+  setBusy(true);$("curR").textContent="";$("curQ").textContent="Writing your report";$("qKind").hidden=true;setStatus("Scoring",true);
+  let r;
+  try{r=await ai("report")}catch(e){setBusy(false);showErr("Couldn't write the report. Press End to try again.");setStatus("Error");return}
+  setBusy(false);
+  const o=Math.max(0,Math.min(100,Math.round(+r.overall||0)));
+  $("big").innerHTML=`${o}<small>/100</small>`;
+  $("verdict").textContent=r.verdict||"";$("verdict").classList.toggle("bad",o<50);
+  $("summary").textContent=r.summary||"";
+  $("tbars").innerHTML=(r.topics||[]).map(t=>{const s=Math.max(0,Math.min(10,+t.score||0));return `<div class="tr"><span>${esc(t.name)}</span><div class="track"><div class="fill${s<5?" low":""}" style="width:${s*10}%"></div></div><b>${s}/10</b></div>`}).join("")||'<p class="note">No topic scores.</p>';
+  const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+  $("str").innerHTML=li(r.strengths);$("imp").innerHTML=li(r.improve);$("nxt").innerHTML=li(r.next_steps);
+  setStatus("Done");show("report");
+}
+$("again").addEventListener("click",()=>{setStatus("Ready");show("setup")});
+$("copy").addEventListener("click",()=>{
+  const txt=S.log.map(m=>`${m.who}: ${m.text}`).join("\n\n");
+  navigator.clipboard.writeText(txt).then(()=>$("copied").textContent="Copied").catch(()=>$("copied").textContent="Copy blocked here");
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Courses · Code Baithak</title>
+<meta name="description" content="Code Baithak courses: Web Development, DSA, System Design and Interview Prep.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;800&family=Fraunces:opsz,wght@9..144,600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=erode@600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Lemon Milk";src:local("LEMON MILK Bold"),url(fonts/LEMONMILK-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#111112;--s1:#19191a;--s2:#212123;--s3:#2b2b2e;--term:#0a0a0b;--o:#F97316;--o1:#FDBA74;--b:#15aefd;--w:#fff;--mute:#a3a3ab;--dim:#6b6b73;--ok:#4ade80;--head:"Lemon Milk",Montserrat,sans-serif;--hi:Erode,Fraunces,Georgia,serif;--lab:"Space Grotesk",Inter,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--w);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.08;margin:0;text-transform:uppercase}
+em{font-family:var(--hi);font-style:normal;font-weight:600;color:var(--o);text-transform:none}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.go{background:linear-gradient(135deg,var(--o1),var(--o));color:#1a0b00}
+.alt{background:var(--s3);color:var(--w)}
+.btn:disabled{opacity:.55;cursor:default}
+.lab{font:500 13px var(--lab);color:var(--b)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:50;background:rgba(25,25,26,.75);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px var(--head);text-transform:uppercase;white-space:nowrap}
+.brand img{width:40px;height:40px;border-radius:50%}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px;color:var(--mute)}
+.links a{text-decoration:none}.links a:hover{color:var(--w)}
+#authBtn{min-height:42px;padding:0 18px;font-size:15px}
+.who{font:500 13px var(--lab);color:var(--mute);max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){.links{display:none}#authBtn{margin-left:auto}.who{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="">Code Baithak</a>
+  <div class="links"><a href="index.html#courses">Courses</a><a href="index.html#ai">AI Interview</a><a href="#my">My courses</a></div>
+  <span class="who" id="who"></span>
+  <button class="btn alt" id="authBtn">Log in</button>
+</div></nav>
+
+<div id="demoBar" hidden style="background:#2a1608;color:var(--o1);font-size:14px;padding:10px 0"><div class="wrap" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">Preview mode: login and payments work once this runs on codebaithak.com. <a href="#" id="demoToggle" style="color:#fff">See the player view</a></div></div>
+
+<style>
+.page{padding:48px 0 80px}
+.crumb{font:500 13px var(--lab);color:var(--dim);margin-bottom:18px}
+.crumb a{text-decoration:none;color:var(--mute)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:28px;align-items:start}
+.ctitle h1{font-size:clamp(32px,5vw,58px);margin:10px 0 12px}
+.ctitle p{font-size:18px;color:var(--mute);margin:0 0 22px;max-width:52ch}
+.pts{list-style:none;padding:0;margin:0 0 34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;color:#d4d4d8;font-size:15px}
+.pts li::before{content:"→ ";color:var(--o)}
+.lessons{background:var(--s1);border-radius:28px;padding:10px}
+.lessons h2{font-size:18px;padding:16px 16px 10px}
+.ls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;border:0;background:transparent;color:var(--w);width:100%;text-align:left;font:inherit;cursor:pointer}
+.ls:nth-child(odd of .ls){background:var(--s2)}
+.ls:hover{background:var(--s3)}
+.lessons .ls[aria-current=true]{background:rgba(249,115,22,.16);box-shadow:inset 3px 0 0 var(--o)}
+.ls .n{font:500 13px var(--lab);color:var(--dim);width:2.2em}
+.ls .t{font-weight:500}
+.ls .d{font:500 13px var(--lab);color:var(--mute);display:flex;gap:10px;align-items:center}
+.ls .tagf{color:var(--b)}
+.ls .lock{color:var(--dim)}
+.ls.done .n{color:var(--ok)}
+.ls:disabled{cursor:default}
+.buy{position:sticky;top:90px;background:var(--s2);border-radius:32px;padding:28px;display:grid;gap:16px}
+.buy .file{background:var(--term);margin:-28px -28px 4px;padding:14px 28px;border-radius:32px 32px 0 0;font:500 13px var(--lab);color:var(--dim)}
+.price{font:700 46px/1 var(--head)}
+.price small{font:500 14px Inter,sans-serif;color:var(--mute);margin-left:6px}
+.buy ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:#d4d4d8}
+.buy li::before{content:"✓ ";color:var(--ok)}
+.buy .btn{width:100%}
+.fine{font-size:13px;color:var(--dim);margin:0}
+.fine a{color:var(--mute)}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.buy{position:static}.pts{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.player{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr);gap:22px;align-items:start}
+.vwrap{position:relative;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
+.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vwrap:fullscreen{border-radius:0}
+.shield{position:absolute;top:0;right:0;width:72px;height:64px;z-index:2}
+.soon{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:8px;color:var(--mute);padding:20px;background:radial-gradient(circle at 50% 40%,#2a1608,#0a0a0b 70%)}
+.soon b{font:600 22px var(--hi);color:var(--w)}
+.vbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 6px}
+.vbar h2{font:600 clamp(20px,2.4vw,26px)/1.25 var(--hi);text-transform:none;margin-right:auto}
+.vbar .btn{min-height:42px;font-size:14px;padding:0 16px}
+.prog{display:flex;align-items:center;gap:12px;font:500 13px var(--lab);color:var(--mute);padding:6px 16px 14px}
+.prog .tr{flex:1;height:6px;background:var(--s3);border-radius:3px;overflow:hidden}
+.prog .tr i{display:block;height:100%;background:var(--ok)}
+.player .lessons{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}
+@media(max-width:900px){.player{grid-template-columns:minmax(0,1fr)}.player .lessons{position:static;max-height:none}}
+</style>
+
+<style>
+.my h1{font-size:clamp(30px,4.5vw,50px);margin-bottom:26px}
+.mygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.mc{background:var(--s2);border-radius:28px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.mc .file{background:var(--term);padding:14px 22px;font:500 13px var(--lab);color:var(--dim)}
+.mc .b{padding:22px;display:grid;gap:10px}
+.mc h3{font-size:20px}
+.mc .p{font:500 13px var(--lab);color:var(--mute)}
+.empty{background:var(--s1);border-radius:28px;padding:40px;color:var(--mute);display:grid;gap:16px;justify-items:start}
+.empty b{font:600 24px var(--hi);color:var(--w)}
+</style>
+<main class="page"><div class="wrap" id="view"><p style="color:var(--mute)">Loading…</p></div></main>
+
+<style>
+.modal{position:fixed;inset:0;z-index:100;background:rgba(10,10,11,.7);backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px}
+.box{width:min(420px,100%);background:var(--s2);border-radius:32px;padding:30px;display:grid;gap:16px;box-shadow:0 40px 80px rgba(249,115,22,.08)}
+.box h2{font-size:22px}
+.box p{margin:0;color:var(--mute);font-size:15px}
+.gbtn{background:#fff;color:#1f1f1f;width:100%}
+.or{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--s3)}
+.box input{width:100%;min-height:48px;border-radius:12px;border:0;background:var(--s3);color:var(--w);padding:0 14px;font:16px Inter,sans-serif}
+.box input:focus{outline:2px solid rgba(249,115,22,.5)}
+.box .btn{width:100%}
+.x{justify-self:end;background:none;border:0;color:var(--mute);font-size:14px;cursor:pointer;min-height:36px}
+.msg{font-size:14px;color:var(--o1);margin:0;min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;background:var(--s3);color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+</style>
+<div class="modal" id="login" hidden role="dialog" aria-modal="true" aria-labelledby="lgT">
+  <div class="box">
+    <button class="x" id="lgClose" type="button">Close</button>
+    <h2 id="lgT">Log in to <em>Code Baithak</em></h2>
+    <p id="lgWhy">Log in to buy courses and watch the ones you own.</p>
+    <button class="btn gbtn" id="gBtn" type="button">Continue with Google</button>
+    <div class="or">or use your email</div>
+    <form id="emailForm" style="display:grid;gap:12px">
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email">
+      <button class="btn alt" id="sendBtn">Send me a code</button>
+    </form>
+    <form id="codeForm" hidden style="display:grid;gap:12px">
+      <p id="codeNote"></p>
+      <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="6-digit code" aria-label="Login code" required>
+      <button class="btn go" id="verifyBtn">Log in</button>
+      <button class="x" type="button" id="backBtn" style="justify-self:start">Use a different email</button>
+    </form>
+    <p class="msg" id="lgMsg"></p>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<footer style="padding:30px 0 44px;color:var(--dim);font-size:14px"><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap"><span>© 2026 Code Baithak</span><span style="margin-left:auto;display:flex;gap:18px;flex-wrap:wrap"><a href="legal.html#terms" style="text-decoration:none">Terms</a><a href="legal.html#privacy" style="text-decoration:none">Privacy</a><a href="legal.html#refunds" style="text-decoration:none">Refunds</a><a href="legal.html#contact" style="text-decoration:none">Contact</a></span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+{
+/* Used only when the server isn't reachable (preview). The live site reads courses from the server. */
+const DEMO=[{"id":"coding-basics","title":"Coding Basics","tag":"Free course","file":"hello_world.py","price":0,"tagline":"Your first steps in programming, from zero.","points":["How a program runs","Variables, conditions and loops","Functions explained simply","Solving your first 10 problems"],"lessons":[{"id":"intro","title":"What is programming?","duration":"10 min"},{"id":"variables","title":"Variables and data types","duration":"20 min"}]},{"id":"web-dev","title":"Web Development","tag":"MERN stack","file":"web_dev.jsx","price":1499,"tagline":"Build and deploy real full-stack apps.","points":["HTML, CSS and JavaScript fundamentals","React with hooks and state management","REST APIs with Node.js and Express","MongoDB, auth and deploying your app"],"lessons":[{"id":"intro","title":"Welcome + how this course works","duration":"5 min","free":true,"drive":"REPLACE_ME"},{"id":"html-css","title":"HTML & CSS in one sitting","duration":"40 min"},{"id":"js-basics","title":"JavaScript basics","duration":"45 min"}]},{"id":"dsa","title":"DSA Mastery","tag":"C++ / Java","file":"dsa.cpp","price":999,"tagline":"Pattern-based problem solving for coding rounds.","points":["Arrays, strings, hashing and two pointers","Recursion, backtracking and dynamic programming","Trees, graphs and heaps","Solving unseen problems under time pressure"],"lessons":[{"id":"intro","title":"How to study DSA (and not forget it)","duration":"8 min","free":true,"drive":"REPLACE_ME"},{"id":"arrays","title":"Arrays & two pointers","duration":"35 min"},{"id":"hashing","title":"Hashing patterns","duration":"30 min"}]},{"id":"system-design","title":"System Design","tag":"HLD + LLD","file":"system_design.md","price":1299,"tagline":"Design systems the way interviewers expect.","points":["Scaling, caching and load balancing","Databases, indexing and sharding","Designing a URL shortener, chat app and feed","Low-level design with OOP and patterns"],"lessons":[{"id":"intro","title":"What interviewers look for","duration":"10 min","free":true,"drive":"REPLACE_ME"},{"id":"scaling","title":"Scaling 101","duration":"30 min"}]},{"id":"interview-prep","title":"Interview Prep","tag":"Mock rounds","file":"interview_prep.sh","price":499,"tagline":"Turn knowledge into offers.","points":["Resume and project storytelling","CS fundamentals revision: OS, DBMS, CN","HR and behavioral answers that sound like you","Unlimited practice with the AI Interviewer"],"lessons":[{"id":"intro","title":"The 30-day plan","duration":"7 min","free":true,"drive":"REPLACE_ME"},{"id":"resume","title":"Resume that gets shortlisted","duration":"25 min"}]}];/*/DEMO*/
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>n?"₹"+Number(n).toLocaleString("en-IN"):"Free";
+const ytOk=id=>/^[\w-]{11}$/.test(id||"");
+const S={demo:false,demoOwned:false,sb:null,cfg:null,session:null,me:null,courses:[],content:{},cur:null,after:null};
+
+function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,3500)}
+async function api(path,opts={}){
+  const h={"Content-Type":"application/json"};
+  if(S.session)h.Authorization="Bearer "+S.session.access_token;
+  const r=await fetch(path,{...opts,headers:h});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.error||"error");e.status=r.status;e.code=j.error;throw e}
+  return j;
+}
+const done=id=>{try{return JSON.parse(localStorage.getItem("cb_done_"+id)||"[]")}catch(e){return[]}};
+function setDone(id,arr){try{localStorage.setItem("cb_done_"+id,JSON.stringify(arr))}catch(e){}}
+
+/* ---------- boot ---------- */
+async function boot(){
+  try{
+    S.cfg=await api("/api/config");
+    S.courses=await api("/api/courses");
+    if(!S.cfg.supabaseUrl||!window.supabase)throw new Error("no auth");
+    S.sb=window.supabase.createClient(S.cfg.supabaseUrl,S.cfg.supabaseAnonKey,{auth:{flowType:"pkce",detectSessionInUrl:true,persistSession:true}});
+    const {data}=await S.sb.auth.getSession();S.session=data.session;
+    if(location.search.includes("code="))history.replaceState(null,"",location.pathname+location.hash);
+    S.sb.auth.onAuthStateChange(async(_e,session)=>{const was=!!S.session;S.session=session;if(!!session!==was){await loadMe();render()}});
+    await loadMe();
+    let back=null;try{back=sessionStorage.getItem("cb_after");sessionStorage.removeItem("cb_after")}catch(e){}
+    if(back&&S.session){const [route,act]=back.split("|");if(location.hash!=="#"+route){location.hash=route}if(act==="buy")S.after={buy:route}}
+  }catch(e){
+    if(!S.courses.length){S.demo=true;S.courses=DEMO;$("demoBar").hidden=false}
+  }
+  renderAuth();render();
+  if(S.after?.buy){const id=S.after.buy;S.after=null;if(!owns(id))buy(id)}
+}
+async function loadMe(){
+  S.me=null;S.content={};
+  if(S.session){try{S.me=await api("/api/me")}catch(e){if(e.status===401){await S.sb.auth.signOut()}}}
+  renderAuth();
+}
+const owns=id=>S.demo?S.demoOwned:!!S.me?.owned?.includes(id);
+
+function renderAuth(){
+  $("who").textContent=S.me?.email||"";
+  $("authBtn").textContent=S.session?"Log out":"Log in";
+}
+$("authBtn").addEventListener("click",async()=>{
+  if(S.demo){toast("Login works on the live site.");return}
+  if(S.session){await S.sb.auth.signOut();S.session=null;S.me=null;renderAuth();render();toast("Logged out")}
+  else openLogin();
+});
+
+/* ---------- login ---------- */
+function openLogin(why,after){
+  $("lgWhy").textContent=why||"Log in to buy courses and watch the ones you own.";
+  S.pending=after||null;
+  $("emailForm").hidden=false;$("codeForm").hidden=true;$("lgMsg").textContent="";
+  $("login").hidden=false;setTimeout(()=>$("gBtn").focus(),30);
+}
+function closeLogin(){$("login").hidden=true}
+$("lgClose").addEventListener("click",closeLogin);
+$("login").addEventListener("click",e=>{if(e.target===$("login"))closeLogin()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("login").hidden)closeLogin()});
+$("gBtn").addEventListener("click",async()=>{
+  try{sessionStorage.setItem("cb_after",(location.hash.slice(1)||"my")+(S.pending==="buy"?"|buy":""))}catch(e){}
+  const {error}=await S.sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+  if(error)$("lgMsg").textContent="Google login failed. Try email instead.";
+});
+$("emailForm").addEventListener("submit",async e=>{
+  e.preventDefault();const email=$("email").value.trim();if(!email)return;
+  $("sendBtn").disabled=true;$("lgMsg").textContent="";
+  const {error}=await S.sb.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+  $("sendBtn").disabled=false;
+  if(error){$("lgMsg").textContent=error.status===429?"Too many tries. Wait a minute.":"Couldn't send the code. Check the email address.";return}
+  $("codeNote").textContent=`We sent a code to ${email}. It can take a minute; check spam too.`;
+  $("emailForm").hidden=true;$("codeForm").hidden=false;$("code").focus();
+});
+$("backBtn").addEventListener("click",()=>{$("emailForm").hidden=false;$("codeForm").hidden=true;$("lgMsg").textContent=""});
+$("codeForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("verifyBtn").disabled=true;
+  const {data,error}=await S.sb.auth.verifyOtp({email:$("email").value.trim(),token:$("code").value.trim(),type:"email"});
+  $("verifyBtn").disabled=false;
+  if(error){$("lgMsg").textContent="That code didn't work. Check it or send a new one.";return}
+  S.session=data.session;closeLogin();await loadMe();render();toast("Logged in");
+  if(S.pending==="buy"){S.pending=null;const id=location.hash.slice(1);if(!owns(id))buy(id)}
+});
+
+/* ---------- buying ---------- */
+async function buy(id){
+  const c=S.courses.find(x=>x.id===id);const free=c&&c.price===0;
+  if(S.demo){toast(free?"Enrolling works once the site is live on codebaithak.com.":"Payments work once the site is live on codebaithak.com.");return}
+  if(!S.session){openLogin(free?"Log in to enrol. It's free, and the course stays in My courses.":"Log in first, then you'll go straight to payment.","buy");return}
+  if(free){
+    try{await api("/api/enroll",{method:"POST",body:JSON.stringify({courseId:id})});await loadMe();render();toast("You're enrolled. Start learning!")}
+    catch(e){toast("Couldn't enrol. Try again.")}
+    return;
+  }
+  if(!window.Razorpay){toast("Payment window didn't load. Refresh and try again.");return}
+  const btn=$("buyBtn");if(btn)btn.disabled=true;
+  try{
+    const o=await api("/api/orders",{method:"POST",body:JSON.stringify({courseId:id})});
+    const rz=new Razorpay({
+      key:o.keyId,order_id:o.orderId,amount:o.amount,currency:o.currency,
+      name:"Code Baithak",description:o.course,image:location.origin+"/assets/logo.png",
+      prefill:{email:o.email||""},theme:{color:"#F97316"},
+      handler:async resp=>{
+        try{await api("/api/orders/verify",{method:"POST",body:JSON.stringify(resp)});await loadMe();render();toast("Payment done. Course unlocked!")}
+        catch(e){toast("Payment received. Unlocking can take a minute; refresh shortly.")}
+      },
+      modal:{ondismiss:()=>{if(btn)btn.disabled=false}}
+    });
+    rz.on("payment.failed",()=>toast("Payment failed. No money was taken, or it'll be refunded by your bank."));
+    rz.open();
+  }catch(e){
+    if(e.code==="already_owned"){await loadMe();render();return}
+    toast(e.status===429?"Too many attempts. Try again in a few minutes.":"Couldn't start payment. Try again.");
+  }finally{if(btn)btn.disabled=false}
+}
+
+/* ---------- views ---------- */
+function render(){
+  const r=location.hash.slice(1);
+  if(!r||r==="my")return renderMy();
+  const c=S.courses.find(x=>x.id===r);
+  if(!c){$("view").innerHTML=`<div class="empty"><b>Course not found</b><a class="btn go" href="index.html#courses">See all courses</a></div>`;return}
+  document.title=c.title+" · Code Baithak";
+  owns(c.id)?renderPlayer(c):renderCourse(c);
+}
+window.addEventListener("hashchange",render);
+
+function lessonRows(c,{owned,curId}){
+  const d=done(c.id);
+  return c.lessons.map((l,i)=>{
+    const open=owned||l.free;
+    return `<button class="ls${d.includes(l.id)?" done":""}" data-l="${esc(l.id)}" ${open?"":"disabled"} aria-current="${l.id===curId}">
+      <span class="n">${d.includes(l.id)?"✓":String(i+1).padStart(2,"0")}</span>
+      <span class="t">${esc(l.title)}</span>
+      <span class="d">${!owned&&l.free?'<span class="tagf">Free preview</span>':""}${esc(l.duration||"")}${open?"":'<svg class="lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Locked"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'}</span></button>`}).join("");
+}
+
+function renderCourse(c){
+  const pv=c.lessons.find(l=>l.free);
+  $("view").innerHTML=`
+  <div class="crumb"><a href="index.html#courses">Courses</a> / ${esc(c.title)}</div>
+  <div class="cgrid">
+    <div>
+      <div class="ctitle"><span class="lab">// ${esc(c.tag)}</span><h1>${esc(c.title)}</h1><p>${esc(c.tagline)}</p></div>
+      <ul class="pts">${c.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+      <div id="pvSlot"></div>
+      <div class="lessons"><h2>${c.lessons.length} lessons</h2><div id="lsList">${lessonRows(c,{owned:false})}</div></div>
+    </div>
+    <aside class="buy">
+      <div class="file">${esc(c.file)}</div>
+      <div class="price">${inr(c.price)}<small>${c.price?"one-time":"no payment needed"}</small></div>
+      <ul><li>${c.price?"Lifetime access to all lessons":"Free forever"}</li><li>New lessons added to this course</li><li>Watch on phone or laptop</li><li>Free AI Interviewer practice</li></ul>
+      <button class="btn go" id="buyBtn">${c.price?(S.session||S.demo?"Buy now":"Log in & buy"):(S.session||S.demo?"Enroll free":"Log in & enroll free")}</button>
+      ${pv&&c.price?`<button class="btn alt" id="pvBtn">Watch free preview</button>`:""}
+      <p class="fine">${c.price?'Secure payment by Razorpay: UPI, cards, netbanking. See our <a href="legal.html#refunds">refund policy</a>.':"Log in with Google or email. No card needed."}</p>
+    </aside>
+  </div>`;
+  $("buyBtn").addEventListener("click",()=>buy(c.id));
+  const play=l=>{$("pvSlot").innerHTML=`<div class="vwrap" style="margin-bottom:22px">${frame(l)}</div>`;$("pvSlot").scrollIntoView({behavior:"smooth",block:"center"})};
+  if(pv&&c.price)$("pvBtn").addEventListener("click",()=>play(pv));
+  $("lsList").addEventListener("click",e=>{const b=e.target.closest(".ls");if(!b||b.disabled)return;const l=c.lessons.find(x=>x.id===b.dataset.l);if(l)play(l)});
+}
+
+function frame(l){
+  const drive=/^[\w-]{20,}$/.test(l.drive||"")?l.drive:null;
+  if(drive)return `<iframe src="https://drive.google.com/file/d/${drive}/preview" title="Lesson video" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="shield" aria-hidden="true"></div>`;
+  if(ytOk(l.youtube))return `<iframe src="https://www.youtube-nocookie.com/embed/${l.youtube}?rel=0&modestbranding=1&playsinline=1" title="Lesson video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  return `<div class="soon"><b>Video coming soon</b><span>This lesson hasn't been uploaded yet.</span></div>`;
+}
+
+async function renderPlayer(c){
+  let full=S.content[c.id];
+  if(!full){
+    if(S.demo){full={...c,email:"student@example.com"}}
+    else{
+      $("view").innerHTML=`<p style="color:var(--mute)">Opening your course…</p>`;
+      try{full=await api(`/api/courses/${encodeURIComponent(c.id)}/content`)}catch(e){toast("Couldn't load the course. Refresh to try again.");return}
+    }
+    S.content[c.id]=full;
+  }
+  const d=done(c.id);
+  const cur=full.lessons.find(l=>!d.includes(l.id))||full.lessons[0];
+  $("view").innerHTML=`
+  <div class="crumb"><a href="#my">My courses</a> / ${esc(full.title)}</div>
+  <div class="player">
+    <div>
+      <div class="vwrap" id="vwrap"><div id="vf"></div></div>
+      <div class="vbar"><h2 id="lt"></h2><button class="btn alt" id="fsBtn" type="button">Full screen</button><button class="btn go" id="doneBtn" type="button">Mark done & next</button></div>
+      <p class="fine">Videos are licensed to your account only. Please don't share them.</p>
+    </div>
+    <div class="lessons"><h2>${esc(full.title)}</h2>
+      <div class="prog"><div class="tr"><i id="pbar"></i></div><span id="ptxt"></span></div>
+      <div id="lsList"></div></div>
+  </div>`;
+  S.cur=cur.id;
+  const show=id=>{
+    const l=full.lessons.find(x=>x.id===id);S.cur=id;
+    $("vf").innerHTML=frame(l);$("lt").textContent=l.title;
+    const dn=done(c.id);
+    $("lsList").innerHTML=lessonRows(full,{owned:true,curId:id});
+    $("pbar").style.width=Math.round(dn.length/full.lessons.length*100)+"%";
+    $("ptxt").textContent=`${dn.length}/${full.lessons.length} done`;
+    $("doneBtn").textContent=dn.includes(id)?"Next lesson":"Mark done & next";
+  };
+  show(cur.id);
+  $("lsList").addEventListener("click",e=>{const b=e.target.closest(".ls");if(b)show(b.dataset.l)});
+  $("doneBtn").addEventListener("click",()=>{
+    const dn=done(c.id);if(!dn.includes(S.cur)){dn.push(S.cur);setDone(c.id,dn)}
+    const i=full.lessons.findIndex(l=>l.id===S.cur);const nx=full.lessons[i+1];
+    if(nx)show(nx.id);else{show(S.cur);toast("Course complete. Shabash!")}
+  });
+  $("fsBtn").addEventListener("click",()=>{const W=$("vwrap");(document.fullscreenElement?document.exitFullscreen():W.requestFullscreen?.())?.catch?.(()=>{})});
+}
+
+function renderMy(){
+  document.title="My courses · Code Baithak";
+  const head=`<div class="my"><h1>My <em>courses</em></h1>`;
+  if(!S.session&&!S.demo){
+    $("view").innerHTML=head+`<div class="empty"><b>Log in to see your courses</b><span>Use the same Google account or email you bought with.</span><button class="btn go" id="lgOpen">Log in</button></div></div>`;
+    $("lgOpen").addEventListener("click",()=>openLogin());return;
+  }
+  const mine=S.courses.filter(c=>owns(c.id));
+  $("view").innerHTML=head+(mine.length
+    ?`<div class="mygrid">${mine.map(c=>{const d=done(c.id).length;return `<a class="mc" href="#${esc(c.id)}"><div class="file">${esc(c.file)}</div><div class="b"><span class="lab">// ${esc(c.tag)}</span><h3>${esc(c.title)}</h3><span class="p">${d}/${c.lessons.length} lessons done</span></div></a>`}).join("")}</div>`
+    :`<div class="empty"><b>No courses yet</b><span>Courses you buy show up here.</span><a class="btn go" href="index.html#courses">Browse courses</a></div>`)+`</div>`;
+}
+
+$("demoToggle").addEventListener("click",e=>{e.preventDefault();S.demoOwned=!S.demoOwned;$("demoToggle").textContent=S.demoOwned?"See the buy view":"See the player view";if(!location.hash||location.hash==="#my")location.hash=S.courses[1].id;else render()});
+
+boot();
+}
+</script>
+</body>
+</html>
